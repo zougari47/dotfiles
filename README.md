@@ -31,6 +31,7 @@ The prefix is <kbd>Ctrl</kbd> + <kbd>a</kbd>. "prefix, then <kbd>n</kbd>" means:
 | prefix, then <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> | Move to the pane on the left, below, above, on the right |
 | **Other** | |
 | prefix, then <kbd>g</kbd> | lazygit in a full-screen popup, in the current folder; <kbd>q</kbd> closes it |
+| prefix, then <kbd>G</kbd> | lazygit on the diff of the checked-out pull request, the files of GitHub's "Files changed" tab |
 | prefix, then <kbd>r</kbd> | Reload the config |
 | <kbd>Shift</kbd> + click | Open a link (tmux takes plain clicks, so WezTerm needs Shift) |
 
