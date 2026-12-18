@@ -55,10 +55,10 @@ map("n", "<leader>O", "O<ESC>", { desc = "Insert new line above" })
 
 map("n", "<leader>nh", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 
-map("n", "<Esc>j", ":m .+1<CR>==", { desc = "Move line down" })
-map("n", "<Esc>k", ":m .-2<CR>==", { desc = "Move line up" })
-map("v", "<Esc>j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-map("v", "<Esc>k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+map("n", "<A-j>", ":m .+1<CR>==", { desc = "Move line down" })
+map("n", "<A-k>", ":m .-2<CR>==", { desc = "Move line up" })
+map("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Buffers
 map("n", "<tab>", "<cmd>bnext<CR>", { desc = "buffer goto next" })
