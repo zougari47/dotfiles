@@ -1,7 +1,6 @@
 -- Settings (loaded before plugins)
 
 -- ===== [mine] =====
--- was: nvchad.options + options.lua | now: the same values, set here
 local o = vim.o
 
 o.laststatus = 3
@@ -50,12 +49,9 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
-
--- was: lazy.nvim performance.rtp.disabled_plugins (also disabled ftplugin and syntax)
--- now: nothing disabled
 -- ===== end [mine] =====
 
--- ===== [kickstart] extra options (delete this block to get plain NvChad behaviour) =====
+-- ===== [kickstart] =====
 o.breakindent = true
 
 -- Show tabs, trailing spaces and non-breaking spaces
@@ -71,7 +67,6 @@ o.scrolloff = 10
 -- Ask to save instead of failing when quitting with unsaved changes
 o.confirm = true
 
--- was: NvChad diagnostic config | now: kickstart's
 vim.diagnostic.config {
   update_in_insert = false,
   severity_sort = true,

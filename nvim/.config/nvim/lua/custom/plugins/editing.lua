@@ -10,7 +10,7 @@ require("tabout").setup {}
 
 require("nvim-ts-autotag").setup {}
 
--- was: ft = { "markdown", "Avante" } | now: markdown only (avante isn't installed). Toggle with <leader>rm
+-- off by default, toggle with <leader>rm
 require("render-markdown").setup {
   enabled = false,
 }

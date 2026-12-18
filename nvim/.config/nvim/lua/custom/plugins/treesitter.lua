@@ -1,10 +1,8 @@
 -- Treesitter: highlighting, indentation
--- was: nvim-treesitter master branch (frozen) with ensure_installed
--- now: main branch; parsers are built with tree-sitter-cli (installed by mason, see lsp.lua)
+-- main branch; parsers are built with tree-sitter-cli (installed by mason, see lsp.lua)
 
 vim.pack.add { { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } }
 
--- was: same list under ensure_installed
 local parsers = {
   -- Neovim essentials
   "vim",
@@ -24,7 +22,7 @@ local parsers = {
   "toml",
 
   -- Config / data formats
-  -- was: "json", "jsonc" | now: "json" only (main branch has no jsonc parser; json handles .jsonc)
+  -- no jsonc parser on the main branch; json handles .jsonc
   "json",
   "yaml",
 

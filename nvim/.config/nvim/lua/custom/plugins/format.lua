@@ -26,7 +26,6 @@ end
 require("conform").setup {
   formatters_by_ft = formatters_by_ft,
 
-  -- was: format_on_save = { timeout_ms = 2000, lsp_fallback = true } | now: same, lsp_fallback renamed to lsp_format
   format_on_save = {
     timeout_ms = 2000,
     lsp_format = "fallback",

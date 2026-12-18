@@ -5,12 +5,6 @@ vim.pack.add {
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range "1.*" },
 }
 
--- was: nvim-cmp (NvChad). Your blink.cmp spec never loaded, so these are the keys you actually used.
--- now: blink.cmp with the same keys
---
--- The blink keys you had written but never ran:
---   ["<Tab>"] = { "accept", "fallback" },
---   ["<CR>"] = { "fallback" },
 require("blink.cmp").setup {
   keymap = {
     preset = "none",
@@ -39,8 +33,6 @@ require("blink.cmp").setup {
   signature = { enabled = true },
   -- ===== end [kickstart] =====
 
-  -- was: nvim-cmp sources nvim_lsp, luasnip, buffer, nvim_lua, async_path
-  -- now: kickstart's lsp, path, snippets + buffer
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
   },

@@ -45,8 +45,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- ===== end [kickstart] =====
 
 -- ===== [mine] =====
--- was: NvChad on_init disabled semanticTokens for every server (colours come from treesitter only)
--- now: same. To turn semantic highlighting back on, delete this autocmd.
+-- Semantic tokens off for every server: colours come from treesitter only.
+-- To turn semantic highlighting back on, delete this autocmd.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("mine-no-semantic-tokens", { clear = true }),
   callback = function(event)
@@ -57,13 +57,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- was: lspconfig[name].setup(opts) (deprecated) | now: vim.lsp.config(name, opts) + vim.lsp.enable(name)
+-- each server goes through vim.lsp.config(name, opts) + vim.lsp.enable(name)
 ---@type table<string, vim.lsp.Config>
 local servers = {
   -- Web / Frontend
   astro = {
-    -- was: init_options.typescript.tsdk hard-coded to ~/.nvm/versions/node/v22.17.1/...
-    -- now: the project's own typescript, else the copy bundled with mason's astro-language-server
+    -- the project's own typescript, else the copy bundled with mason's astro-language-server
     --      (no global typescript needed, works whatever node version nvm has active)
     before_init = function(params, config)
       local function usable(lib)
@@ -126,8 +125,7 @@ local servers = {
 
   -- Scripting / Languages
   bashls = {},
-  -- was: globals = { "vim" } + workspace.library = runtime files
-  -- now: kickstart's lua_ls setup, which covers both and leaves formatting to stylua
+  -- kickstart's lua_ls setup; formatting is left to stylua
   lua_ls = {
     on_init = function(client)
       client.server_capabilities.documentFormattingProvider = false
@@ -173,8 +171,7 @@ require("mason-lspconfig").setup {
   automatic_enable = false,
 }
 
--- was: mason-lspconfig ensure_installed (with shellcheck wrongly listed as a server) + chadrc mason.pkgs { "oxfmt" }
--- now: one list for servers and tools
+-- one list for servers and tools
 local ensure_installed = vim.tbl_keys(servers)
 vim.list_extend(ensure_installed, {
   "oxfmt",

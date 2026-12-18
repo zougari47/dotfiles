@@ -41,8 +41,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- was: Nvdash when the last buffer is closed (used tabufline's vim.t.bufs)
--- now: Snacks dashboard when only one empty buffer is left
+-- Show the Snacks dashboard when only one empty buffer is left
 vim.api.nvim_create_autocmd("BufDelete", {
   group = vim.api.nvim_create_augroup("mine-dashboard-on-empty", { clear = true }),
   callback = function(args)

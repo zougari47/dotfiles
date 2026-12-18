@@ -1,18 +1,12 @@
 -- snacks.nvim: one plugin covering picker, explorer, dashboard,
 -- buffer delete, indent guides and the floating input box.
---
--- revert: each feature below lists the plugin it replaced. To go back, add that
--- plugin in its own file and point the keymaps in init.lua back at it.
 
 vim.pack.add { "https://github.com/folke/snacks.nvim" }
 
 require("snacks").setup {
-  -- was: Telescope (NvChad) | now: Snacks picker
-  -- revert: add telescope.nvim and point the <leader>f* keys back to `:Telescope ...`
   picker = {
     enabled = true,
-    -- Snacks' <Tab> marks the item and <CR> then opens the marked ones; Telescope's <CR>
-    -- ignored the marks, so <Tab> felt like "move down". Make it just move, like before.
+    -- Snacks' <Tab> marks the item (and <CR> then opens the marked ones). Make it just move down.
     win = {
       input = {
         keys = {
@@ -22,17 +16,13 @@ require("snacks").setup {
       },
     },
     sources = {
-      -- was: nvim-tree (side = "right", adaptive_size, dotfiles shown, quit_on_open)
-      -- now: Snacks explorer, fixed width (no adaptive size)
-      -- revert: we might go back to nvim-tree if the explorer doesn't feel right;
-      --         add nvim-tree.lua with the old opts and point <C-n>, <leader>e, <leader>zc, <leader>ec back to it
       explorer = {
         hidden = true,
         jump = { close = true },
         layout = { layout = { position = "right" } },
         actions = {
-          -- was: stock paste, which refuses with "already exists" when pasting into the
-          -- same folder | now: on a clash, ask for a new name (prefilled with the old one)
+          -- the stock paste refuses with "already exists" when pasting into the same folder;
+          -- this one asks for a new name instead (prefilled with the old one)
           explorer_paste_rename = function(picker)
             local Tree = require "snacks.explorer.tree"
             local update = require("snacks.explorer.actions").update
@@ -106,7 +96,6 @@ require("snacks").setup {
   },
   explorer = { enabled = true },
 
-  -- was: Nvdash (load_on_startup) | now: Snacks dashboard
   -- The default "startup" section reads lazy.nvim's stats, so it's left out (we use vim.pack)
   dashboard = {
     enabled = true,
@@ -116,9 +105,8 @@ require("snacks").setup {
     },
   },
 
-  -- was: indent-blankline.nvim | now: Snacks indent
   indent = { enabled = true },
 
-  -- was: Snacks input (already used for the rename popup) | now: same
+  -- floating input, used by the rename and paste popups
   input = { enabled = true },
 }
