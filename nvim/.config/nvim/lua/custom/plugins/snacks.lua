@@ -30,9 +30,75 @@ require("snacks").setup {
         hidden = true,
         jump = { close = true },
         layout = { layout = { position = "right" } },
+        actions = {
+          -- was: stock paste, which refuses with "already exists" when pasting into the
+          -- same folder | now: on a clash, ask for a new name (prefilled with the old one)
+          explorer_paste_rename = function(picker)
+            local Tree = require "snacks.explorer.tree"
+            local update = require("snacks.explorer.actions").update
+            local reg = vim.v.register or "+"
+            local files = vim.tbl_filter(function(file)
+              return file ~= "" and vim.uv.fs_stat(file) ~= nil
+            end, vim.split(vim.fn.getreg(reg) or "", "\n", { plain = true }))
+            if #files == 0 then
+              return Snacks.notify.warn(("The `%s` register does not contain any files"):format(reg))
+            end
+            local dir = picker:dir()
+            local last = dir
+            local function done()
+              Tree:refresh(dir)
+              Tree:open(dir)
+              update(picker, { target = last })
+            end
+            local function paste(i)
+              local from = files[i]
+              if not from then
+                return done()
+              end
+              local function copy(to)
+                Snacks.picker.util.copy_path(from, to)
+                last = to
+                paste(i + 1)
+              end
+              local function ask(name)
+                Snacks.input({ prompt = "Already exists, paste as", default = name }, function(value)
+                  if not value or value:find "^%s*$" then
+                    return paste(i + 1) -- cancelled: skip this one
+                  end
+                  local to = dir .. "/" .. value
+                  if vim.uv.fs_stat(to) then
+                    return ask(value)
+                  end
+                  copy(to)
+                end)
+              end
+              local name = vim.fn.fnamemodify(from, ":t")
+              if vim.uv.fs_stat(dir .. "/" .. name) then
+                ask(name)
+              else
+                copy(dir .. "/" .. name)
+              end
+            end
+            paste(1)
+          end,
+          -- find files inside the folder under the cursor (or the file's folder)
+          explorer_find_here = function(_, item)
+            if not item then
+              return
+            end
+            local dir = item.dir and item.file or vim.fs.dirname(item.file)
+            Snacks.picker.files { cwd = dir }
+          end,
+        },
         -- inside the explorer <C-n> is "next item" by default, which hid the global <C-n> toggle
         win = {
-          list = { keys = { ["<C-n>"] = "close" } },
+          list = {
+            keys = {
+              ["<C-n>"] = "close",
+              ["p"] = "explorer_paste_rename",
+              ["F"] = "explorer_find_here",
+            },
+          },
           input = { keys = { ["<C-n>"] = { "close", mode = { "n", "i" } } } },
         },
       },

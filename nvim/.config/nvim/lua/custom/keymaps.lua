@@ -125,6 +125,14 @@ map("n", "<C-n>", function()
   Snacks.explorer()
 end, { desc = "explorer toggle window" })
 
+-- <C-c> in the explorer scopes the tab to a folder (:tcd), e.g. apps/web in a monorepo.
+-- <leader>cr undoes that: back to the folder Neovim was started in.
+local start_dir = vim.fn.getcwd()
+map("n", "<leader>cr", function()
+  vim.cmd.tcd(vim.fn.fnameescape(start_dir))
+  vim.notify("cwd: " .. vim.fn.fnamemodify(start_dir, ":~"))
+end, { desc = "cd back to the starting folder" })
+
 local function explorer()
   return Snacks.picker.get({ source = "explorer" })[1]
 end
