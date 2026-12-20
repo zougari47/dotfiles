@@ -3,6 +3,7 @@
 #   - bottom panel auto-hides until the mouse reaches the screen edge
 #   - 3 virtual desktops, switched with Meta+H, Meta+J, Meta+K
 #   - no slide animation when switching desktops
+#   - Ctrl+Alt+T opens Alacritty (maximized by its own config: startup_mode in alacritty.toml)
 # Log out and back in after running it: the shortcuts load at login.
 set -euo pipefail
 
@@ -35,4 +36,7 @@ for i in 1 2 3; do
   kwriteconfig6 --file kglobalshortcutsrc --group kwin --key "Switch to Desktop $i" \
     "Meta+${keys[i-1]}"$'\t'"Ctrl+F$i,Ctrl+F$i"$'\t'"Meta+F$i,Switch to Desktop $i"
 done
-echo "shortcuts: Meta+H/J/K written; log out and back in to load them"
+# Ctrl+Alt+T: open Alacritty. App shortcuts live under [services][<desktop file>].
+kwriteconfig6 --file kglobalshortcutsrc --group services --group Alacritty.desktop --key _launch "Ctrl+Alt+T"
+
+echo "shortcuts: Meta+H/J/K and Ctrl+Alt+T written; log out and back in to load them"
