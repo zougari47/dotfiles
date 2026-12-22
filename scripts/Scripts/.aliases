@@ -22,6 +22,67 @@ lsend() {
   sudo ufw delete allow 53317 >/dev/null
 }
 
+# screen: how long the screen stays on when idle. The mode is kept after a reboot.
+#   screen on      never dims, locks, turns off or sleeps (closing the lid still sleeps)
+#   screen normal  plugged in: dims at 3 min, locks at 5; the rest is KDE's defaults
+#   screen dim     dims after 30 s, turns off after 1 min
+#   screen         shows the current mode
+screen() {
+  local p mode=$1 off
+
+  case "$mode" in
+    on|normal|dim) ;;
+    '')
+      if [ "$(kreadconfig6 --file powerdevilrc --group AC --group Display --key TurnOffDisplayWhenIdle)" = false ]; then
+        echo 'screen: on (never turns off)'
+      else
+        off=$(kreadconfig6 --file powerdevilrc --group AC --group Display --key TurnOffDisplayIdleTimeoutSec)
+        if [ "$off" = 60 ]; then echo 'screen: dim (dims after 30 s, off after 1 min)'
+        else echo 'screen: normal (plugged in: dims at 3 min, locks at 5, off about 1 min later)'; fi
+      fi
+      return ;;
+    *) echo 'usage: screen [on|normal|dim]' >&2; return 1 ;;
+  esac
+
+  # back to KDE's defaults first, then set only what the mode changes
+  for p in AC Battery LowBattery; do
+    _screen_set $p Display DimDisplayWhenIdle
+    _screen_set $p Display DimDisplayIdleTimeoutSec
+    _screen_set $p Display TurnOffDisplayWhenIdle
+    _screen_set $p Display TurnOffDisplayIdleTimeoutSec
+    _screen_set $p SuspendAndShutdown AutoSuspendAction
+    case "$mode" in
+      on)
+        _screen_set $p Display DimDisplayWhenIdle false
+        _screen_set $p Display TurnOffDisplayWhenIdle false
+        _screen_set $p SuspendAndShutdown AutoSuspendAction 0 ;;
+      dim)
+        _screen_set $p Display DimDisplayIdleTimeoutSec 30
+        _screen_set $p Display TurnOffDisplayIdleTimeoutSec 60 ;;
+    esac
+  done
+  [ "$mode" = normal ] && _screen_set AC Display DimDisplayIdleTimeoutSec 180
+
+  if [ "$mode" = on ]; then
+    kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock --type bool false
+  else
+    kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock --type bool true
+    kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 5
+  fi
+
+  # make KDE read the new settings now
+  busctl --user call org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement org.kde.Solid.PowerManagement refreshStatus >/dev/null &&
+    busctl --user call org.kde.screensaver /ScreenSaver org.kde.screensaver configure >/dev/null ||
+    { echo 'screen: saved, but KDE did not reload it; log out and in' >&2; return 1; }
+  screen
+}
+
+# _screen_set <profile> <group> <key> [value]: write a power setting; no value = back to the default
+_screen_set() {
+  if [ -n "$4" ]; then kwriteconfig6 --file powerdevilrc --group "$1" --group "$2" --key "$3" "$4"
+  else kwriteconfig6 --file powerdevilrc --group "$1" --group "$2" --key "$3" --delete; fi
+}
+
 # `tmux yarim`: one session in ~/projects/work/yarim-frontend, three windows (nvim, claude, dev with client/driver/shop/admin panes)
 tmux() {
   if [ "$1" != "yarim" ]; then command tmux "$@"; return; fi
