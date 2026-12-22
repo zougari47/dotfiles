@@ -42,6 +42,7 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
+bindkey '^ ' autosuggest-accept   # Ctrl+Space accepts the grey suggestion (right arrow and End still do)
 
 # "command not found" suggests the package that has it
 source /usr/share/doc/pkgfile/command-not-found.zsh
