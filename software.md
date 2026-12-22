@@ -5,6 +5,7 @@ The starting set for a new install (CachyOS). Install the rest only when needed.
 ## Terminal setup
 
 - `alacritty`: terminal
+- `zsh`: shell, with oh-my-zsh, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `zsh-history-substring-search` and `pkgfile`
 - `tmux`
 - `neovim`
 - `lazygit`
@@ -30,7 +31,7 @@ The starting set for a new install (CachyOS). Install the rest only when needed.
 ## Languages
 
 - `base-devel`: gcc, make, etc. Rust needs it to link, and Neovim plugins need it to build
-- Node.js through nvm, plus pnpm
+- Node.js through nvm (loaded in `zsh/.zshrc`), plus pnpm
 - Rust through rustup
 
 ## AI
@@ -39,14 +40,14 @@ The starting set for a new install (CachyOS). Install the rest only when needed.
 
 ## Setup after installing
 
-- Link the configs with stow: nvim, tmux, alacritty, lazygit, git, claude
+- Link the configs with stow: nvim, tmux, alacritty, lazygit, git, claude, gh-dash, zed, zsh
+- Make zsh the login shell: `chsh -s /usr/bin/zsh`
 - Restore `~/.ssh/id_ovh` and the `Host yarimroot` block in `~/.ssh/config` from Bitwarden
-- Take what is needed from `bashrc.backup`: starship, zoxide, nvm, the aliases, the `tmux yarim` function
 
 ## Maybe later
 
 - Languages: bun, deno, go, python, java
-- Apps: docker, wezterm, zed, chrome, dbeaver, tableplus, postman, supabase, ngrok, filezilla, figma
+- Apps: docker, zed, chrome, dbeaver, tableplus, postman, supabase, ngrok, filezilla, figma
 - Android: adb, scrcpy, eas-cli
 - Media: vlc, mpv, obs, discord, telegram, blender
 - Remote: rustdesk, teamviewer, localsend

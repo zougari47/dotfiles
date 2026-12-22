@@ -6,7 +6,7 @@
 
 ## nvim
 
-Neovim **v0.12.6**.
+Neovim **v0.13.0**.
 
 ## tmux
 
@@ -33,11 +33,11 @@ The prefix is <kbd>Ctrl</kbd> + <kbd>a</kbd>. "prefix, then <kbd>n</kbd>" means:
 | prefix, then <kbd>g</kbd> | lazygit in a full-screen popup, in the current folder; <kbd>q</kbd> closes it |
 | prefix, then <kbd>G</kbd> | lazygit on the diff of the checked-out pull request, the files of GitHub's "Files changed" tab |
 | prefix, then <kbd>r</kbd> | Reload the config |
-| <kbd>Shift</kbd> + click | Open a link (tmux takes plain clicks, so WezTerm needs Shift) |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click | Open a link (tmux takes plain clicks, so Alacritty's <kbd>Ctrl</kbd> + click needs Shift) |
 
 ## alacritty
 
-Alacritty **v0.17.0**, built by `scripts/Scripts/install-alacritty.sh`. The config lives in `alacritty/.config/alacritty/alacritty.toml`; link it with `stow alacritty`.
+Alacritty **v0.17.0**. The config lives in `alacritty/.config/alacritty/alacritty.toml`; link it with `stow alacritty`.
 
 | Keys | What it does |
 | --- | --- |
@@ -46,7 +46,7 @@ Alacritty **v0.17.0**, built by `scripts/Scripts/install-alacritty.sh`. The conf
 
 ## gh-dash
 
-[gh-dash](https://github.com/dlvhdr/gh-dash) **v4.26.2**, a `gh` extension (`gh extension install dlvhdr/gh-dash`). Run it with `gh dash`. The config lives in `~/.config/gh-dash/config.yml`.
+[gh-dash](https://github.com/dlvhdr/gh-dash) **v4.28.0**, a `gh` extension. Run it with `gh dash`. The config lives in `~/.config/gh-dash/config.yml`.
 
 It has three views: **PRs**, **Issues** and **Notifications**. Each view is split into sections (the tabs at the top), and the preview pane on the right shows the selected item. Press <kbd>?</kbd> to see every key for the current view.
 
