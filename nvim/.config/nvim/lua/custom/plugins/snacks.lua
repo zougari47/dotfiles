@@ -17,7 +17,6 @@ require("snacks").setup {
     },
     sources = {
       explorer = {
-        hidden = true,
         jump = { close = true },
         layout = { layout = { position = "right" } },
         actions = {
