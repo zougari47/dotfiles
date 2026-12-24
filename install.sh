@@ -7,7 +7,7 @@
 # Not done here, do them by hand afterwards:
 #   - gh auth login
 #   - restore ~/.ssh/id_ovh and the "Host yarimroot" block of ~/.ssh/config from Bitwarden
-#   - log out and back in (new login shell, KDE shortcuts)
+#   - log out and back in (new login shell, docker group, KDE shortcuts)
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,8 +22,8 @@ sudo pacman -S --needed \
   alacritty tmux neovim lazygit ttf-hack-nerd \
   zsh oh-my-zsh-git zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search pkgfile \
   git github-cli git-delta fzf ripgrep fd bat eza zoxide starship jq btop stow wl-clipboard tealdeer duf \
-  base-devel rustup \
-  localsend android-tools scrcpy
+  base-devel rustup bun docker docker-compose docker-buildx \
+  localsend android-tools scrcpy chromium
 sudo pkgfile --update   # the database behind "command not found" suggestions
 
 step "Configs (stow)"
@@ -73,12 +73,24 @@ else
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
+step "Docker"
+sudo systemctl enable --now docker.service
+# The docker group lets docker run without sudo, from the next login on. It is equivalent to root
+# access: fine on a personal machine, not on a shared one. -a keeps the other groups (wheel, ...).
+sudo usermod -aG docker "$USER"
+
 step "gh-dash"
 if gh extension list 2>/dev/null | grep -q dlvhdr/gh-dash; then
   echo "already installed"
 else
   gh extension install dlvhdr/gh-dash || echo "skipped: run 'gh auth login', then this script again"
 fi
+
+step "Default browser"
+# Nothing sets one on a fresh system, so links open in the first browser by name: Chromium.
+# A desktop preference that is not KDE-specific (xdg-settings works on any desktop), so it is
+# here and not in kde-setup.sh. If more preferences like this pile up, move them to their own script.
+xdg-settings set default-web-browser firefox.desktop
 
 step "Projects folders"
 mkdir -p "$HOME"/projects/{oss,personal,work,client}
