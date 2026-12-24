@@ -6,13 +6,17 @@ local file = vim.fn.stdpath "state" .. "/colorscheme"
 
 -- Transparent background on every colorscheme, so Alacritty's opacity shows through
 -- (floats cover the Snacks picker and explorer)
-vim.api.nvim_create_autocmd("ColorScheme", {
-  callback = function()
-    for _, group in ipairs { "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn", "EndOfBuffer" } do
-      vim.api.nvim_set_hl(0, group, { fg = vim.api.nvim_get_hl(0, { name = group, link = false }).fg })
-    end
-  end,
-})
+local function apply_highlights()
+  for _, group in ipairs { "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn", "EndOfBuffer" } do
+    vim.api.nvim_set_hl(0, group, { fg = vim.api.nvim_get_hl(0, { name = group, link = false }).fg })
+  end
+  -- Snacks picker: keep folder paths readable, also on the selected row
+  vim.api.nvim_set_hl(0, "SnacksPickerDir", { link = "Comment" })
+  vim.api.nvim_set_hl(0, "SnacksPickerListCursorLine", { link = "CursorLine" })
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", { callback = apply_highlights })
+apply_highlights() -- the default theme fires no ColorScheme event at startup
 
 local ok, lines = pcall(vim.fn.readfile, file)
 if ok and lines[1] and lines[1] ~= "" then
