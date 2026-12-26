@@ -46,3 +46,8 @@ bindkey '^ ' autosuggest-accept   # Ctrl+Space accepts the grey suggestion (righ
 
 # "command not found" suggests the package that has it
 source /usr/share/doc/pkgfile/command-not-found.zsh
+
+# sharp (used by Astro) tries to compile itself when it finds the system's libvips,
+# which CachyOS installs for appstream, and that fails.
+# This makes it download its ready-made version instead.
+export SHARP_IGNORE_GLOBAL_LIBVIPS=1
