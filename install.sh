@@ -23,7 +23,7 @@ sudo pacman -S --needed \
   zsh oh-my-zsh-git zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search pkgfile \
   git github-cli git-delta fzf ripgrep fd bat eza zoxide starship jq btop stow wl-clipboard tealdeer duf \
   base-devel rustup bun docker docker-compose docker-buildx \
-  localsend android-tools scrcpy chromium
+  localsend android-tools scrcpy chromium vlc vlc-plugins-all
 sudo pkgfile --update   # the database behind "command not found" suggestions
 
 step "Configs (stow)"
