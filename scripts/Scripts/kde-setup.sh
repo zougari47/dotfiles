@@ -4,6 +4,7 @@
 #   - 3 virtual desktops, switched with Meta+H, Meta+J, Meta+K
 #   - no slide animation when switching desktops
 #   - Ctrl+Alt+T opens Alacritty (maximized by its own config: startup_mode in alacritty.toml)
+#   - login starts with no apps reopened from the last session
 # Log out and back in after running it: the shortcuts load at login.
 set -euo pipefail
 
@@ -28,6 +29,10 @@ echo "desktops: $count"
 kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled false
 qdbus6 org.kde.KWin /KWin reconfigure
 echo "slide animation: off"
+
+# Login: start with an empty session. Apps in Autostart still launch.
+kwriteconfig6 --file ksmserverrc --group General --key loginMode emptySession
+echo "session restore: off"
 
 # Shortcuts: Meta+H/J/K switch to desktop 1/2/3. Ctrl+F1..F3 are kept too.
 # Value format: <active keys>,<default keys>,<name>; several keys are tab-separated.
