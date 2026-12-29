@@ -50,5 +50,5 @@ The starting set for a new install (CachyOS). Install the rest only when needed.
 - Apps: docker, zed, chrome, dbeaver, tableplus, postman, supabase, ngrok, filezilla, figma
 - Android: adb, scrcpy, eas-cli
 - Media: vlc, mpv, obs, discord, telegram, blender
-- Remote: rustdesk, teamviewer, localsend
+- Remote: localsend
 - Other: virtualbox, wine, nmap, wireshark, mitmproxy
