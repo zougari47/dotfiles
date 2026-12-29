@@ -24,7 +24,8 @@ The prefix is <kbd>Ctrl</kbd> + <kbd>a</kbd>. "prefix, then <kbd>n</kbd>" means:
 | **Windows** | |
 | <kbd>Alt</kbd> + <kbd>1</kbd> … <kbd>4</kbd> | Go to window 1 to 4 |
 | prefix, then <kbd>c</kbd> | New window, in the current folder |
-| prefix, then <kbd>,</kbd> | Rename the window |
+| <kbd>Alt</kbd> + <kbd>r</kbd> or prefix, then <kbd>,</kbd> | Rename the window |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> / <kbd>L</kbd> | Move the window left / right |
 | **Panes** | |
 | prefix, then <kbd>%</kbd> | Split left and right, in the current folder |
 | prefix, then <kbd>"</kbd> | Split top and bottom, in the current folder |
