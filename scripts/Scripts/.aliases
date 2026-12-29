@@ -12,14 +12,52 @@ alias ogcd='builtin cd'     # the real cd; cd itself is zoxide (cdi: fuzzy picke
 # Open Claude in the personal chat directory
 alias chat='cd ~/projects/personal/chat && claude --permission-mode plan'
 
-# lsend: start LocalSend with its port open, close the port when the app quits.
-# The firewall (ufw) blocks incoming connections, so phones can't send files to this PC.
-# LocalSend receives on port 53317: open it only while the app runs, so it's never left open.
-# Start LocalSend with this command, not from the app launcher (that skips the firewall steps).
-lsend() {
-  sudo ufw allow 53317 comment 'LocalSend' >/dev/null
-  command localsend "$@"
-  sudo ufw delete allow 53317 >/dev/null
+# firewall: the switch for ufw. Kept after a reboot.
+#   firewall off     like Ubuntu: LocalSend and dev servers just work (the usual mode)
+#   firewall on      blocks incoming connections, for Wi-Fi I don't trust; open single ports with lan
+#   firewall         shows the current state
+firewall() {
+  case "$1" in
+    on)  sudo ufw --force enable ;;
+    off) sudo ufw disable ;;
+    '')  sudo ufw status ;;
+    *)   echo "usage: firewall [on | off]" >&2; return 1 ;;
+  esac
+}
+
+# lan: only needed while the firewall is on.
+# Lets devices on the current Wi-Fi/LAN reach this PC (ufw blocks incoming connections).
+# The network is detected, so the same command works at home and at work.
+#   lan open         LocalSend (port 53317)
+#   lan open 3000    a dev server (it must also listen on the network, e.g. vite --host)
+#   lan close        closes every port opened with lan
+#   lan              shows the open ports
+# Rules stay after a reboot, until lan close.
+lan() {
+  local dev net port rules n
+  case "$1" in
+    open)
+      shift
+      [ $# -eq 0 ] && set -- 53317
+      dev=$(ip -4 route show default | awk '{for (i = 1; i < NF; i++) if ($i == "dev") {print $(i + 1); exit}}')
+      [ -n "$dev" ] && net=$(ip -4 route show dev "$dev" scope link | awk '$1 ~ /\// {print $1; exit}')
+      [ -n "$net" ] || { echo "lan: not connected to a network" >&2; return 1; }
+      for port in "$@"; do
+        sudo ufw allow from "$net" to any port "$port" comment 'lan' >/dev/null || return 1
+        echo "port $port open for $net"
+      done
+      ;;
+    close)
+      # Highest number first: deleting a rule renumbers the ones after it
+      rules=$(sudo ufw status numbered) || return 1
+      echo "$rules" | sed -n 's/^\[ *\([0-9]*\)\].*# lan *$/\1/p' | sort -rn | while read -r n; do
+        sudo ufw --force delete "$n" </dev/null >/dev/null || return 1
+      done || return 1
+      echo "all ports opened with lan are closed"
+      ;;
+    '') sudo ufw status ;;
+    *) echo "usage: lan [open [port...] | close]" >&2; return 1 ;;
+  esac
 }
 
 # screen: how long the screen stays on when idle. The mode is kept after a reboot.

@@ -33,7 +33,7 @@ export NVM_DIR="$HOME/.nvm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 path=($PNPM_HOME $path)
 
-# Aliases and functions (ls -> eza, cd -> z, chat, lsend, tmux yarim, ...)
+# Aliases and functions (ls -> eza, cd -> z, chat, lan, tmux yarim, ...)
 [ -f ~/dotfiles/scripts/Scripts/.aliases ] && source ~/dotfiles/scripts/Scripts/.aliases
 
 # Fish-like suggestions and highlighting; highlighting goes last but for substring search
