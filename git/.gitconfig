@@ -31,3 +31,15 @@
 	amend = commit --amend --no-edit
 	pushf = push --force-with-lease
 	unstage = restore --staged
+	# git keep-only main v1: force-delete every local branch but the named ones.
+	# Stops before deleting if a name is not a local branch; switches to the first
+	# name when the current branch is not kept. Tab completion is in ~/.zshrc.
+	keep-only = "!f() { \
+		[ $# -gt 0 ] || { echo 'usage: git keep-only <branch>...' >&2; return 1; }; \
+		for b in \"$@\"; do \
+			git show-ref --verify --quiet \"refs/heads/$b\" || { echo \"keep-only: no local branch '$b', nothing deleted\" >&2; return 1; }; \
+		done; \
+		cur=$(git symbolic-ref --quiet --short HEAD); \
+		if [ -n \"$cur\" ] && ! printf '%s\\n' \"$@\" | grep -qxF -e \"$cur\"; then git switch \"$1\" || return 1; fi; \
+		git for-each-ref --format='%(refname:short)' refs/heads | grep -vxF -e \"$(printf '%s\\n' \"$@\")\" | xargs -r -d '\\n' git branch -D; \
+	}; f"

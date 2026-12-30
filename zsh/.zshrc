@@ -36,6 +36,14 @@ path=($PNPM_HOME $path)
 # Aliases and functions (ls -> eza, cd -> z, chat, lan, tmux yarim, ...)
 [ -f ~/dotfiles/scripts/Scripts/.aliases ] && source ~/dotfiles/scripts/Scripts/.aliases
 
+# Tab after `git keep-only` (alias in ~/.gitconfig) offers local branches, minus the ones already typed.
+# zsh's git completion calls a function named _git-<subcommand> when one exists.
+_git-keep-only() {
+  local -a typed
+  typed=(${(b)words[2,CURRENT-1]} ${(b)words[CURRENT+1,-1]})
+  __git_branch_names -F typed
+}
+
 # Fish-like suggestions and highlighting; highlighting goes last but for substring search
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
